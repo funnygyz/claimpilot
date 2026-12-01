@@ -1,0 +1,30 @@
+[project]
+name = "claimpilot-backend"
+version = "0.1.0"
+description = "ClaimPilot 工作台后端：Django 5 + DRF（biz schema）"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "django>=5.1,<6.0",
+    "djangorestframework>=3.15",
+    "django-filter>=24.3",
+    "django-guardian>=2.4",
+    "drf-spectacular>=0.27",
+    "psycopg[binary]>=3.2",
+    "redis>=5.0",
+    "celery>=5.4",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "ruff>=0.7",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

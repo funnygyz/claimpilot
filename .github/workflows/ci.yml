@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: claimpilot
+          POSTGRES_USER: claimpilot
+          POSTGRES_PASSWORD: claimpilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U claimpilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      POSTGRES_DB: claimpilot
+      POSTGRES_USER: claimpilot
+      POSTGRES_PASSWORD: claimpilot
+      POSTGRES_HOST: 127.0.0.1
+      DJANGO_SECRET_KEY: ci-not-a-secret
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: 127.0.0.1,localhost,testserver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: 建 schema
+        run: |
+          sudo apt-get update && sudo apt-get install -y postgresql-client
+          PGPASSWORD=claimpilot psql -h 127.0.0.1 -U claimpilot -d claimpilot \
+            -c "create schema if not exists biz; create schema if not exists ai;"
+      - name: 安装依赖
+        working-directory: backend
+        run: uv sync --extra dev
+      - name: 迁移
+        working-directory: backend
+        run: uv run python manage.py migrate --noinput
+      - name: 测试
+        working-directory: backend
+        run: uv run python -m pytest -q
+
+  ai-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: 安装依赖
+        working-directory: ai-service
+        run: uv sync --extra dev
+      - name: 测试
+        working-directory: ai-service
+        run: uv run python -m pytest -q
+      - name: 判定评测门禁（不依赖模型与 Milvus）
+        working-directory: ai-service
+        run: uv run python scripts/eval_judgment.py --source file --min-accuracy 0.9

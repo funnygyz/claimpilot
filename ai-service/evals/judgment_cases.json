@@ -1,0 +1,195 @@
+[
+  {
+    "id": "damaged-durable-60d",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "order.is_durable": true,
+      "timeline.days_since_delivered": 60
+    },
+    "expected": {
+      "status": "eligible",
+      "liability": "seller",
+      "basis_contains": [
+        "SHOPEE-BR-RF-1.2a"
+      ]
+    }
+  },
+  {
+    "id": "damaged-nondurable-20d",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "order.is_durable": false,
+      "timeline.days_since_delivered": 20
+    },
+    "expected": {
+      "status": "eligible",
+      "liability": "seller",
+      "basis_contains": [
+        "SHOPEE-BR-RF-1.2a"
+      ]
+    }
+  },
+  {
+    "id": "damaged-nondurable-40d-expired",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "order.is_durable": false,
+      "timeline.days_since_delivered": 40
+    },
+    "expected": {
+      "status": "ineligible",
+      "liability": "platform"
+    }
+  },
+  {
+    "id": "damaged-durable-120d-expired",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "order.is_durable": true,
+      "timeline.days_since_delivered": 120
+    },
+    "expected": {
+      "status": "ineligible",
+      "liability": "platform"
+    }
+  },
+  {
+    "id": "damaged-durability-unknown",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "timeline.days_since_delivered": 60
+    },
+    "expected": {
+      "status": "unknown",
+      "liability": "unknown"
+    }
+  },
+  {
+    "id": "not-received-10d",
+    "facts": {
+      "complaint.type": "not_received",
+      "timeline.days_since_delivered": 10
+    },
+    "expected": {
+      "status": "eligible",
+      "liability": "seller"
+    }
+  },
+  {
+    "id": "not-received-40d-over-deadline",
+    "facts": {
+      "complaint.type": "not_received",
+      "timeline.days_since_delivered": 40
+    },
+    "expected": {
+      "status": "ineligible",
+      "liability": "platform"
+    }
+  },
+  {
+    "id": "changed-mind-5d",
+    "facts": {
+      "complaint.type": "changed_mind",
+      "timeline.days_since_delivered": 5
+    },
+    "expected": {
+      "status": "eligible",
+      "liability": "seller"
+    }
+  },
+  {
+    "id": "digital-product-exempt",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "order.is_digital": true,
+      "order.is_durable": true,
+      "timeline.days_since_delivered": 10
+    },
+    "expected": {
+      "status": "ineligible",
+      "liability": "platform"
+    }
+  },
+  {
+    "id": "late-ship-only",
+    "facts": {
+      "complaint.type": "other",
+      "timeline.hours_paid_to_ship": 48
+    },
+    "expected": {
+      "status": "unknown",
+      "liability": "unknown"
+    }
+  },
+  {
+    "id": "no-signal",
+    "facts": {
+      "complaint.type": "other"
+    },
+    "expected": {
+      "status": "unknown",
+      "liability": "unknown"
+    }
+  },
+  {
+    "id": "damaged-no-fault-durable-10d",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": false,
+      "order.is_durable": true,
+      "timeline.days_since_delivered": 10
+    },
+    "expected": {
+      "status": "eligible",
+      "liability": "seller"
+    }
+  },
+  {
+    "id": "return-attempts-exhausted",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "order.is_durable": true,
+      "timeline.days_since_delivered": 10,
+      "buyer.return_attempts": 6
+    },
+    "expected": {
+      "status": "ineligible",
+      "liability": "buyer"
+    }
+  },
+  {
+    "id": "refund-approved-10d",
+    "facts": {
+      "complaint.type": "damaged",
+      "complaint.seller_fault": true,
+      "order.is_durable": true,
+      "timeline.days_since_delivered": 10,
+      "timeline.days_since_refund_approved": 10
+    },
+    "expected": {
+      "status": "eligible",
+      "liability": "seller"
+    }
+  },
+  {
+    "id": "changed-mind-blocked-category",
+    "facts": {
+      "complaint.type": "changed_mind",
+      "timeline.days_since_delivered": 5,
+      "category.blocked_types": [
+        "changed_mind"
+      ]
+    },
+    "expected": {
+      "status": "ineligible",
+      "liability": "platform"
+    }
+  }
+]

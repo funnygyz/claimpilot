@@ -1,0 +1,499 @@
+{
+  "SHOPEE-BR-RF-1.2a": {
+    "priority": 60,
+    "action": "refund",
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.type",
+          "op": "in",
+          "value": [
+            "damaged",
+            "defective",
+            "not_as_described",
+            "wrong_item"
+          ]
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "field": "order.is_durable",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "timeline.days_since_delivered",
+                  "op": "<=",
+                  "value": 90
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "order.is_durable",
+                  "op": "==",
+                  "value": false
+                },
+                {
+                  "field": "timeline.days_since_delivered",
+                  "op": "<=",
+                  "value": 30
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "grants_refund": true,
+    "critical": true
+  },
+  "SHOPEE-BR-RF-1.2b": {
+    "priority": 20,
+    "action": "exempt",
+    "condition": {
+      "all": [
+        {
+          "field": "order.is_digital",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-1.3": {
+    "priority": 90,
+    "action": "request_evidence",
+    "kind": "procedure",
+    "condition": {
+      "always": true
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-2a": {
+    "priority": 80,
+    "action": "accept_return",
+    "condition": {
+      "any": [
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "not_received"
+        },
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "wrong_item"
+        },
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "damaged"
+        },
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "defective"
+        },
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "not_as_described"
+        },
+        {
+          "all": [
+            {
+              "field": "complaint.type",
+              "op": "==",
+              "value": "changed_mind"
+            },
+            {
+              "field": "category.blocked_types",
+              "op": "not_contains",
+              "value": "changed_mind"
+            }
+          ]
+        }
+      ]
+    },
+    "grants_refund": true,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-2b": {
+    "priority": 95,
+    "action": "remind_buyer_return",
+    "kind": "procedure",
+    "condition": {
+      "always": true
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-2c": {
+    "priority": 70,
+    "action": "remind_seller_confirm",
+    "condition": {
+      "all": [
+        {
+          "field": "timeline.days_since_return_received",
+          "op": "exists"
+        },
+        {
+          "field": "timeline.days_since_return_received",
+          "op": "<=",
+          "value": 3
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-2d": {
+    "priority": 40,
+    "action": "reject_after_attempts",
+    "condition": {
+      "all": [
+        {
+          "field": "buyer.return_attempts",
+          "op": ">=",
+          "value": 5
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false,
+    "blocks_refund": true
+  },
+  "SHOPEE-BR-RF-4a": {
+    "priority": 50,
+    "action": "investigate_delivery",
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "not_received"
+        },
+        {
+          "field": "timeline.days_since_delivered",
+          "op": "<=",
+          "value": 30
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": true
+  },
+  "SHOPEE-BR-RF-4b": {
+    "priority": 40,
+    "action": "request_customs_doc",
+    "condition": {
+      "all": [
+        {
+          "field": "order.is_cross_border",
+          "op": "==",
+          "value": true
+        },
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "customs_tax"
+        }
+      ]
+    },
+    "grants_refund": true,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-4c": {
+    "priority": 45,
+    "action": "return_to_seller_refund_buyer",
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "address_issue"
+        }
+      ]
+    },
+    "grants_refund": true,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-5a": {
+    "priority": 30,
+    "action": "seller_bears_return_freight",
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.seller_fault",
+          "op": "==",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "field": "complaint.type",
+              "op": "==",
+              "value": "damaged"
+            },
+            {
+              "field": "complaint.type",
+              "op": "==",
+              "value": "defective"
+            },
+            {
+              "field": "complaint.type",
+              "op": "==",
+              "value": "wrong_item"
+            }
+          ]
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-5b": {
+    "priority": 70,
+    "action": "platform_bears_freight",
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "changed_mind"
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false,
+    "kind": "procedure"
+  },
+  "SHOPEE-BR-RF-5c": {
+    "priority": 96,
+    "action": "adjudicate_freight",
+    "kind": "procedure",
+    "condition": {
+      "always": true
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-6a": {
+    "priority": 35,
+    "action": "auto_refund",
+    "condition": {
+      "all": [
+        {
+          "field": "timeline.days_since_return_received",
+          "op": "exists"
+        },
+        {
+          "field": "timeline.days_since_return_received",
+          "op": ">",
+          "value": 3
+        }
+      ]
+    },
+    "grants_refund": true,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-6b": {
+    "priority": 90,
+    "action": "allow_appeal",
+    "condition": {
+      "all": [
+        {
+          "field": "timeline.days_since_refund_approved",
+          "op": "exists"
+        },
+        {
+          "field": "timeline.days_since_refund_approved",
+          "op": "<=",
+          "value": 30
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false,
+    "kind": "procedure"
+  },
+  "SHOPEE-BR-RF-6c": {
+    "priority": 92,
+    "action": "adjust_balance",
+    "condition": {
+      "all": [
+        {
+          "field": "timeline.days_since_refund_approved",
+          "op": "exists"
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false,
+    "kind": "procedure"
+  },
+  "SHOPEE-BR-SHIP-1": {
+    "priority": 200,
+    "kind": "metric",
+    "action": "metric_reference",
+    "condition": {
+      "always": true
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-SHIP-2": {
+    "priority": 200,
+    "kind": "metric",
+    "action": "metric_reference",
+    "condition": {
+      "always": true
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-SHIP-3": {
+    "priority": 200,
+    "kind": "metric",
+    "action": "metric_reference",
+    "condition": {
+      "always": true
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-SHIP-4": {
+    "priority": 55,
+    "action": "late_ship_warning",
+    "condition": {
+      "all": [
+        {
+          "field": "timeline.hours_paid_to_ship",
+          "op": "exists"
+        },
+        {
+          "field": "timeline.hours_paid_to_ship",
+          "op": ">",
+          "value": 24
+        }
+      ]
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-SHIP-5": {
+    "priority": 200,
+    "kind": "metric",
+    "action": "metric_reference",
+    "condition": {
+      "always": true
+    },
+    "grants_refund": false,
+    "critical": false
+  },
+  "SHOPEE-BR-RF-1.2a-EXPIRED": {
+    "priority": 15,
+    "action": "reject_out_of_window",
+    "kind": "judge",
+    "grants_refund": false,
+    "critical": true,
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.type",
+          "op": "in",
+          "value": [
+            "damaged",
+            "defective",
+            "not_as_described",
+            "wrong_item"
+          ]
+        },
+        {
+          "any": [
+            {
+              "all": [
+                {
+                  "field": "order.is_durable",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "timeline.days_since_delivered",
+                  "op": ">",
+                  "value": 90
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "order.is_durable",
+                  "op": "==",
+                  "value": false
+                },
+                {
+                  "field": "timeline.days_since_delivered",
+                  "op": ">",
+                  "value": 30
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "blocks_refund": true
+  },
+  "SHOPEE-BR-RF-4a-EXPIRED": {
+    "priority": 16,
+    "action": "reject_after_deadline",
+    "kind": "judge",
+    "grants_refund": false,
+    "critical": true,
+    "blocks_refund": true,
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "not_received"
+        },
+        {
+          "field": "timeline.days_since_delivered",
+          "op": ">",
+          "value": 30
+        }
+      ]
+    }
+  },
+  "SHOPEE-BR-CAT-NO-REASON": {
+    "priority": 18,
+    "action": "category_no_reason",
+    "kind": "judge",
+    "grants_refund": false,
+    "critical": false,
+    "blocks_refund": true,
+    "condition": {
+      "all": [
+        {
+          "field": "complaint.type",
+          "op": "==",
+          "value": "changed_mind"
+        },
+        {
+          "field": "category.blocked_types",
+          "op": "contains",
+          "value": "changed_mind"
+        }
+      ]
+    }
+  }
+}

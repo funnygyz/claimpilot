@@ -1,0 +1,58 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ---- Env / secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Django ----
+*.sqlite3
+staticfiles/
+media/
+logs/
+
+# ---- Node / Vue ----
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# ---- 数据与产物（不入库）----
+data/
+datasets/
+# 规则数据集属于代码，必须入库（覆盖上面的 datasets/ 规则）
+!backend/apps/rules/datasets/
+!backend/apps/rules/datasets/*.json
+*.csv
+*.parquet
+*.pdf
+!docs/**/*.pdf
+
+# ---- 运行产物 ----
+*.log
+tmp/
+.DS_Store
+.idea/
+.vscode/
+项目方案.md
+# ---- 内部开发记录（不公开）----
+# 过程性文档：包含进度、排期、本机环境与操作日志，不入库
+docs/HANDOFF.md
+docs/SETUP.md
+docs/W1-*.md
+docs/W2-*.md
+docs/W3-*.md
+docs/W4-*.md
